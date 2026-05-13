@@ -2,9 +2,9 @@ import { defineConfig, coverageConfigDefaults } from "vitest/config";
 
 export default defineConfig({
   test: {
-    projects: ["packages/core"],
+    projects: ["packages/core", "packages/identity"],
     coverage: {
-      include: ["packages/core"],
+      include: ["packages/core", "packages/identity"],
       exclude: [
         "**/dist/**",
         "**/dist.commonjs/**",
