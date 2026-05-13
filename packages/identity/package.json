@@ -1,6 +1,6 @@
 {
   "name": "@ckb-ccc/identity",
-  "version": "0.0.2",
+  "version": "0.0.3",
   "description": "CCC - CKBer's Codebase. Common Chains Connector's support for did:ckb decentralized identifiers.",
   "author": "Vellum contributors",
   "license": "MIT",

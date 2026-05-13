@@ -104,11 +104,11 @@ export function parseDidKey(didKey: string): {
 
 // Sign a 32-byte CKB tx hash with the given PLC rotation private key. The
 // on-chain validator uses k256/p256's Verifier::verify, which internally
-// SHA-256 hashes the message before checking the ECDSA signature. To produce
-// a signature that verifies, we let noble apply its default SHA-256 prehash
-// here too. Matches @atproto/crypto Keypair.sign behaviour, which is what
-// the upstream did-ckb tests sign with. Returned bytes are the canonical
-// low-s compact 64-byte form.
+// SHA-256 hashes the message before checking the ECDSA signature. Noble's
+// own default is the opposite (treat input as already-hashed), so we pass
+// prehash: true to make it apply SHA-256 internally and match the contract.
+// Equivalent to what @atproto/crypto's Keypair.sign does: sha256(msg) then
+// ECDSA-sign the digest. Returned bytes are the canonical low-s 64-byte form.
 export function signRotationHash(
   privateKeyHex: string,
   txHash: Uint8Array,
@@ -122,10 +122,10 @@ export function signRotationHash(
     throw new Error(`Expected 32-byte private key, got ${privKey.length}`);
   }
   if (curve === "secp256k1") {
-    const sig = secp256k1.sign(txHash, privKey, { lowS: true });
+    const sig = secp256k1.sign(txHash, privKey, { prehash: true, lowS: true });
     return sig.toCompactRawBytes();
   }
-  const sig = p256.sign(txHash, privKey, { lowS: true });
+  const sig = p256.sign(txHash, privKey, { prehash: true, lowS: true });
   return sig.toCompactRawBytes();
 }
 
