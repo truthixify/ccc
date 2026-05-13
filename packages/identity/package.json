@@ -53,7 +53,7 @@
     "access": "public"
   },
   "dependencies": {
-    "@ckb-ccc/core": "^1.12.5",
+    "@ckb-ccc/core": "workspace:*",
     "@ipld/dag-cbor": "^9.2.3",
     "@noble/curves": "^1.9.7"
   },
